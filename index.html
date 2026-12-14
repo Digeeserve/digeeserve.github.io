@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mor Mobiles | Second-hand iPhones</title>
+<meta name="description" content="Certified second-hand iPhones with up to 80% off and assured gifts. Delivery in Basavakalyan and Humnabad. Plus IIT t-shirts and jackets from an IITian's startup.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#031f2b">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lock intro-on" data-theme="dark">
+
+<!-- ============ Intro video ============ -->
+<div id="intro" aria-label="Welcome">
+  <video id="introVideo" muted playsinline preload="auto"></video>
+  <div class="intro-shade"></div>
+  <div class="intro-title">
+    <p>Welcome to</p>
+    <h1 id="introName">Mor Mobiles</h1>
+    <span id="introTag"></span>
+  </div>
+  <button class="bubble glass sm" id="introSound" type="button" aria-label="Turn sound on">🔇</button>
+  <button class="bubble glass sm" id="introSkip" type="button">Skip &rsaquo;</button>
+  <button class="bubble big" id="introTap" type="button" hidden>Tap to enter</button>
+  <div class="intro-bar"><i id="introBar"></i></div>
+</div>
+
+<!-- ============ Chrome ============ -->
+<header id="topbar">
+  <a class="brand" href="#" id="brand"><span class="logo">🦚</span><span id="brandName">Mor Mobiles</span></a>
+  <a class="bubble sm" id="topWa" target="_blank" rel="noopener noreferrer">💬 Chat</a>
+</header>
+
+<nav id="dots" aria-label="Page sections">
+  <button class="dot active" data-t="home" type="button" aria-label="Home"><span>Home</span></button>
+  <button class="dot" data-t="iphones" type="button" aria-label="iPhones"><span>iPhones</span></button>
+  <button class="dot" data-t="iit" type="button" aria-label="IIT T-shirts and jackets"><span>IIT Tees</span></button>
+</nav>
+
+<main>
+  <!-- ============ Hero: discount ============ -->
+  <section id="home" class="hero" data-theme="dark">
+    <div class="hero-bg" aria-hidden="true">
+      <i class="eye e1"></i><i class="eye e2"></i><i class="eye e3"></i>
+      <div class="bubbles" id="heroBubbles"></div>
+    </div>
+    <div class="hero-inner">
+      <p class="kicker rise" style="--d:.05s">Certified second-hand iPhones</p>
+      <p class="upto rise" style="--d:.15s">UP TO</p>
+      <h2 class="mega rise" id="offerHeadline" style="--d:.25s">80% OFF</h2>
+      <p class="sub rise" id="offerSub" style="--d:.4s"></p>
+      <div class="gift-pill rise" style="--d:.55s"><span class="gp-ico">🎁</span><b id="giftCount">10</b><span>assured gifts with every phone</span></div>
+      <div class="cta rise" style="--d:.7s">
+        <button class="bubble" type="button" data-go="iphones">See best deals</button>
+        <button class="bubble teal" type="button" data-go="iit">IIT corner</button>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="track" id="giftMarquee"></div></div>
+    <div class="scroll-hint" aria-hidden="true"><i></i></div>
+  </section>
+
+  <!-- ============ Scratch card + gifts ============ -->
+  <section id="surprise" class="sheet cream" data-theme="cream">
+    <div class="wrap">
+      <p class="eyebrow reveal">A little surprise for you</p>
+      <h2 class="h2 reveal" style="--d:80ms">Scratch &amp; unlock your <em>bonus</em></h2>
+      <div class="scratch-wrap reveal" style="--d:160ms">
+        <div class="scratch" id="scratch">
+          <div class="prize" id="prize"><small>You unlocked</small><strong id="prizeText">85% OFF</strong><span>on your order</span></div>
+          <canvas id="scratchCanvas" aria-label="Scratch card. Drag your finger or mouse to scratch."></canvas>
+        </div>
+        <p class="scratch-msg" id="scratchMsg">Use your finger or mouse to scratch the card</p>
+      </div>
+      <h3 class="h3 reveal">Your <span id="giftCount2">10</span> assured gifts</h3>
+      <div class="gifts" id="gifts"></div>
+    </div>
+  </section>
+
+  <!-- ============ iPhones ============ -->
+  <section id="iphones" class="sheet deep" data-theme="dark">
+    <div class="wrap">
+      <p class="eyebrow reveal">Handpicked &amp; tested</p>
+      <h2 class="h2 reveal" style="--d:80ms">Best deal <em>iPhones</em></h2>
+      <p class="lead reveal" style="--d:140ms">Tap any phone to see all photos, battery health and full details.</p>
+      <div class="grid" id="phoneGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ IIT corner ============ -->
+  <section id="iit" class="sheet iit" data-theme="dark">
+    <div class="wrap">
+      <span class="ribbon reveal">🎓 Small startup &bull; Founded by an IITian</span>
+      <h2 class="h2 reveal" id="iitTitle" style="--d:80ms">IITian's Corner</h2>
+      <p class="lead reveal" id="iitTagline" style="--d:140ms"></p>
+      <div class="founder reveal" style="--d:200ms">
+        <div class="f-ico">🚀</div>
+        <div><h3 id="founderTitle"></h3><p id="founderText"></p></div>
+      </div>
+      <div class="filters reveal" id="iitFilters" role="group" aria-label="Filter IIT products">
+        <button class="bubble sm on" type="button" data-f="all">All</button>
+        <button class="bubble sm" type="button" data-f="tshirt">👕 T-shirts</button>
+        <button class="bubble sm" type="button" data-f="jacket">🧥 Jackets</button>
+      </div>
+      <div class="grid" id="iitGrid"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="deliver"><span>🚚</span><div><b>Delivery in <span id="townList">Basavakalyan &amp; Humnabad</span> only</b><small id="footerNote"></small></div></div>
+      <div class="foot-row">
+        <a class="bubble teal" id="sellWa" target="_blank" rel="noopener noreferrer">📲 Sell your phone to us</a>
+        <a class="bubble" id="footWa" target="_blank" rel="noopener noreferrer">💬 Chat on WhatsApp</a>
+      </div>
+      <p class="copy">&copy; <span id="yr"></span> <span id="footName">Mor Mobiles</span>. Every phone is tested before it reaches you.</p>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ Product detail ============ -->
+<div id="detail" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="panel">
+    <button class="bubble glass icon close" id="dClose" type="button" aria-label="Back to the list">&larr;</button>
+    <div class="d-grid">
+      <div class="d-gallery">
+        <div class="d-main" id="dMainWrap"><img id="dMain" alt=""><span class="badge-off" id="dOff" hidden></span><span class="sold-tag" id="dSold" hidden>SOLD</span></div>
+        <div class="d-thumbs" id="dThumbs"></div>
+      </div>
+      <div class="d-info">
+        <p class="eyebrow" id="dKind"></p>
+        <h2 id="dName"></h2>
+        <div class="price big"><b id="dPrice"></b><s id="dMrp"></s><em id="dSave"></em></div>
+        <ul class="specs" id="dSpecs"></ul>
+        <div id="dSizeWrap" hidden><p class="label">Choose size</p><div class="sizes" id="dSizes"></div></div>
+        <p class="label">About this item</p>
+        <p class="desc" id="dDesc"></p>
+        <ul class="ticks" id="dHigh"></ul>
+        <div class="gift-box" id="dGifts" hidden></div>
+        <div class="deliver-note" id="dDeliver"></div>
+        <div class="buy-bar"><button class="bubble big" id="dOrder" type="button">🛍️ Order Now</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Checkout ============ -->
+<div id="checkout" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <form id="orderForm" class="mbox" novalidate autocomplete="on">
+    <button class="bubble glass icon close" id="coClose" type="button" aria-label="Close">&times;</button>
+    <h3 id="coTitle">Almost yours!</h3>
+    <p class="co-item" id="coItem"></p>
+    <label>Your name<input name="name" id="fName" autocomplete="name" maxlength="60" required placeholder="Full name"></label>
+    <label>Mobile number<input name="mobile" id="fMobile" inputmode="numeric" autocomplete="tel-national" maxlength="14" required placeholder="10-digit mobile number"></label>
+    <label>Delivery town<select name="town" id="fTown" required></select></label>
+    <label>Full address<textarea name="address" id="fAddress" rows="3" maxlength="300" required placeholder="House no, street, landmark"></textarea></label>
+    <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="co-note" id="coNote"></p>
+    <p class="co-err" id="coErr" role="alert"></p>
+    <button class="bubble big" id="placeBtn" type="submit">Place order on WhatsApp</button>
+  </form>
+</div>
+
+<!-- ============ Bag animation + thank you ============ -->
+<div id="fx" hidden>
+  <div class="fx-bg"></div>
+  <img id="fxPhone" alt="">
+  <img id="fxBag" src="img/bag.png" alt="">
+  <div id="thanks" class="thanks" role="status">
+    <h2 id="thTitle">Thank you!</h2>
+    <p id="thMsg"></p>
+    <div class="th-bar"><i id="thBar"></i></div>
+    <a class="bubble" id="thGo" rel="noopener">Open WhatsApp now</a>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
