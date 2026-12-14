@@ -15,7 +15,7 @@ const store = {
   sset(k, v) { try { sessionStorage.setItem(k, v); } catch (_) {} }
 };
 const FALLBACK = { storeName: 'Mor Mobiles', tagline: '', whatsapp: '917028773261', deliveryTowns: ['Basavakalyan', 'Humnabad'], showIntro: true,
-  introVideo: 'media/intro.mp4', introPoster: 'media/intro-poster.jpg', offerHeadline: '80% OFF', offerSub: '', gifts: [], scratchPrize: '85% OFF',
+  introVideo: 'intro.mp4', introPoster: 'intro-poster.jpg', offerHeadline: '80% OFF', offerSub: '', gifts: [], scratchPrize: '85% OFF',
   thankYouTitle: 'Thank you!', thankYouMessage: '', iitTitle: "IITian's Corner", iitTagline: '', founderTitle: '', founderText: '', footerNote: '' };
 let S = FALLBACK, P = [], cur = null, curSize = '', curImg = 0, iitFilter = 'all';
 const GIFT_ICONS = ['🛡️', '📱', '🔌', '🧷', '🎧', '🧼', '📌', '🔍', '🩺', '🔁', '✨', '🎀'];
@@ -32,7 +32,7 @@ function toast(msg) {
 /* ---------- boot ---------- */
 async function boot() {
   try {
-    const r = await fetch('data/db.json?v=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch('db.json?v=' + Date.now(), { cache: 'no-store' });
     const d = await r.json();
     S = Object.assign({}, FALLBACK, d.settings); P = d.products || [];
   } catch (_) { toast('Could not load the shop. Please refresh.'); }
@@ -73,7 +73,7 @@ function applySettings() {
 
 /* ---------- product lists ---------- */
 function cardHtml(p, i) {
-  const o = offPct(p), img = p.images[0] || 'img/bag.png';
+  const o = offPct(p), img = p.images[0] || 'bag.png';
   const catName = p.category === 'jacket' ? 'Jacket' : p.category === 'tshirt' ? 'T-shirt' : '';
   const chips = p.type === 'phone'
     ? [p.storage, p.condition, p.battery ? '🔋 ' + p.battery + '%' : '']
@@ -281,14 +281,14 @@ function fillDetail(p) {
   } else sw.hidden = true;
   const ob = $('#dOrder'); ob.disabled = !p.inStock; ob.textContent = p.inStock ? '🛍️ Order Now' : 'Sold out';
   const th = $('#dThumbs'); th.textContent = '';
-  const imgs = p.images.length ? p.images : ['img/bag.png'];
+  const imgs = p.images.length ? p.images : ['bag.png'];
   imgs.forEach((src, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (i + 1)); const im = document.createElement('img'); im.src = src; im.alt = ''; b.appendChild(im); b.addEventListener('click', () => setImg(i)); th.appendChild(b); });
   th.hidden = imgs.length < 2;
   setImg(0, true);
   $('#detail .panel').scrollTop = 0;
 }
 function setImg(i, instant) {
-  const imgs = cur.images.length ? cur.images : ['img/bag.png'];
+  const imgs = cur.images.length ? cur.images : ['bag.png'];
   curImg = (i + imgs.length) % imgs.length;
   const m = $('#dMain'); $('#dMainWrap').classList.remove('zoom');
   const apply = () => { m.src = imgs[curImg]; m.alt = cur.name + ' photo ' + (curImg + 1); m.classList.remove('swap'); };

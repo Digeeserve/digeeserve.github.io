@@ -40,12 +40,12 @@ async function gh(method, path, body) {
 async function getFile(path) { try { const j = await gh('GET', path); return { sha: j.sha, text: j.content ? dec(j.content) : '' }; } catch (e) { if (e.status === 404 && /contents/.test('contents')) return null; throw e; } }
 const putFile = (path, b64, msg, sha) => gh('PUT', path, { message: msg, content: b64, sha: sha || undefined });
 
-async function loadDb() { const f = await getFile('data/db.json'); if (!f) throw new Error('data/db.json not found in your repository. Did you upload all the files?'); D = JSON.parse(f.text); D.products = D.products || []; D.settings = D.settings || {}; }
+async function loadDb() { const f = await getFile('db.json'); if (!f) throw new Error('db.json not found in your repository. Did you upload all the files?'); D = JSON.parse(f.text); D.products = D.products || []; D.settings = D.settings || {}; }
 async function commitDb(msg, mutate) {
   for (let i = 0; i < 2; i++) {
-    const f = await getFile('data/db.json'); const db = JSON.parse(f.text); db.products = db.products || []; db.settings = db.settings || {};
+    const f = await getFile('db.json'); const db = JSON.parse(f.text); db.products = db.products || []; db.settings = db.settings || {};
     mutate(db);
-    try { await putFile('data/db.json', enc(JSON.stringify(db, null, 1)), msg, f.sha); D = db; return; }
+    try { await putFile('db.json', enc(JSON.stringify(db, null, 1)), msg, f.sha); D = db; return; }
     catch (e) { if (e.status === 409 && i === 0) continue; throw e; }
   }
 }
@@ -94,7 +94,7 @@ function renderList(type, box) {
   const items = D.products.filter(p => p.type === type);
   if (!items.length) { box.append(h('div', { class: 'empty', text: type === 'phone' ? 'No phones yet. Tap “+ Add phone”.' : 'No items yet. Tap “+ Add item”.' })); return; }
   items.forEach(p => box.append(h('div', { class: 'item' },
-    h('img', { src: imgSrc(p.images[0] || 'img/bag.png'), alt: '' }),
+    h('img', { src: imgSrc(p.images[0] || 'bag.png'), alt: '' }),
     h('div', {}, h('h3', { text: p.name }), h('div', { class: 'meta', text: [p.storage, p.color, p.condition].filter(Boolean).join(' · ') }),
       h('div', {}, h('span', { class: 'price', text: money(p.price) }), p.mrp > p.price ? h('span', { class: 'meta', text: '  (MRP ' + money(p.mrp) + ')' }) : '', ' ', h('span', { class: 'tag' + (p.inStock ? '' : ' sold'), text: p.inStock ? 'In stock' : 'Sold' }))),
     h('div', { class: 'acts' },
@@ -249,6 +249,6 @@ $('#vidFile').addEventListener('change', async e => {
   } catch (err) { m.textContent = err.message; }
 });
 $('#vidDefault').addEventListener('click', async () => {
-  try { await commitDb('Restore default video', db => { db.settings.introVideo = 'media/intro.mp4'; db.settings.introPoster = 'media/intro-poster.jpg'; }); renderAll(); $('#vidMsg').textContent = 'Original peacock video restored.'; } catch (err) { $('#vidMsg').textContent = err.message; }
+  try { await commitDb('Restore default video', db => { db.settings.introVideo = 'intro.mp4'; db.settings.introPoster = 'intro-poster.jpg'; }); renderAll(); $('#vidMsg').textContent = 'Original peacock video restored.'; } catch (err) { $('#vidMsg').textContent = err.message; }
 });
 })();
