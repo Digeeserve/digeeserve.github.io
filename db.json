@@ -33,5 +33,27 @@
   "founderText": "We are a young startup started by an IITian from the same region. Every tee and jacket is picked with students and engineers in mind: good fabric, honest prices, and local delivery you can trust.",
   "footerNote": "Delivery available only in Basavakalyan and Humnabad."
  },
- "products": []
+ "products": [
+  {
+   "id": "cc22aa816f",
+   "type": "phone",
+   "category": "iphone",
+   "name": "iPhone 11",
+   "price": 15000,
+   "mrp": 49000,
+   "storage": "64gb",
+   "color": "Purple",
+   "condition": "Good",
+   "battery": 85,
+   "description": "",
+   "highlights": [],
+   "images": [
+    "uploads/img-dc8c3c1d5b.webp"
+   ],
+   "sizes": [],
+   "inStock": true,
+   "featured": true,
+   "createdAt": 1797222728224
+  }
+ ]
 }
