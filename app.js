@@ -14,7 +14,7 @@ const store = {
   sget(k) { try { return sessionStorage.getItem(k); } catch (_) { return null; } },
   sset(k, v) { try { sessionStorage.setItem(k, v); } catch (_) {} }
 };
-const FALLBACK = { storeName: 'Mor Mobiles', tagline: '', whatsapp: '917028773261', deliveryTowns: ['Basavakalyan', 'Humnabad'], showIntro: true,
+const FALLBACK = { storeName: 'Digeeserve', tagline: '', whatsapp: '917028773261', deliveryTowns: ['Basavakalyan', 'Humnabad'], showIntro: true,
   introVideo: 'intro.mp4', introPoster: 'intro-poster.jpg', offerHeadline: '80% OFF', offerSub: '', gifts: [], scratchPrize: '85% OFF',
   thankYouTitle: 'Thank you!', thankYouMessage: '', iitTitle: "IITian's Corner", iitTagline: '', founderTitle: '', founderText: '', footerNote: '' };
 let S = FALLBACK, P = [], cur = null, curSize = '', curImg = 0, iitFilter = 'all';
@@ -175,7 +175,7 @@ function getCoupon() { return store.get('mm_coupon') || ''; }
 function makeCoupon() {
   const digits = (String(S.scratchPrize).match(/\d+/) || ['85'])[0];
   const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const b = new Uint8Array(4); crypto.getRandomValues(b);
-  const code = 'MOR' + digits + '-' + [...b].map(x => a[x % a.length]).join('');
+  const code = (String(S.storeName).replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'SHP') + digits + '-' + [...b].map(x => a[x % a.length]).join('');
   store.set('mm_coupon', code); return code;
 }
 function initScratch() {
