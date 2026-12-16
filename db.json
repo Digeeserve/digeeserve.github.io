@@ -71,10 +71,12 @@
    "color": "Purple",
    "condition": "Good",
    "battery": 85,
-   "description": "",
+   "description": "10 gifts assured",
    "highlights": [],
    "images": [
-    "uploads/img-dc8c3c1d5b.webp"
+    "uploads/img-7248107f53.webp",
+    "uploads/img-4ef2b46fc0.webp",
+    "uploads/img-fa466f6121.webp"
    ],
    "sizes": [],
    "inStock": true,
