@@ -35,6 +35,32 @@
  },
  "products": [
   {
+   "id": "316b3ff8e6",
+   "type": "iit",
+   "category": "tshirt",
+   "name": "Iit Dharwad",
+   "price": 1500,
+   "mrp": 2000,
+   "storage": "",
+   "color": "Blue",
+   "condition": "Brand new",
+   "battery": null,
+   "description": "",
+   "highlights": [],
+   "images": [
+    "uploads/img-ca8d6d5baf.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "inStock": true,
+   "featured": true,
+   "createdAt": 1797410780157
+  },
+  {
    "id": "cc22aa816f",
    "type": "phone",
    "category": "iphone",
